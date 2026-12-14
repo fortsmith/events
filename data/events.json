@@ -118,6 +118,19 @@
       "description": "NTPC has scheduled a power outage for a system upgrade on Sunday, December 20, from 7:00 to 10:00 AM. Only part of town is affected; open the poster to see the outlined areas on the map. Weather and other conditions can change the plan, so check NTPC's Facebook page (NTPC – Northwest Territories Power Corporation) for updates. Questions: 1-855-575-6872.",
       "link": null,
       "poster": "posters/ntpc-power-outage-2026-12-20.jpg"
+    },
+    {
+      "id": "srfn-bingo-2026-12-19",
+      "title": "$5,000 Christmas Bingo",
+      "start": "2026-12-19T17:00",
+      "end": null,
+      "venue": "SRFN Business & Conference Centre",
+      "price": "$30 master card",
+      "category": "community",
+      "organizer": "Salt River First Nation",
+      "description": "$5,000 bingo. Doors open at 4 pm and bingo starts at 5 pm. Master cards are $30, and Nevadas are $1. The PWK Travel Club runs the canteen. License #26-035.",
+      "link": null,
+      "poster": "posters/srfn-bingo-2026-12-19.jpg"
     }
   ]
 }
