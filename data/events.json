@@ -15,19 +15,6 @@
   },
   "events": [
     {
-      "id": "christmas-classic-2026-12-26",
-      "title": "Christmas Classic Hockey Tournament",
-      "start": "2026-12-26",
-      "end": "2026-12-28",
-      "venue": "Fort Smith Centennial Arena",
-      "price": null,
-      "category": "sports",
-      "organizer": "Fort Smith Rec League",
-      "description": "Fort Smith's annual holiday hockey tournament, running since 1993, at the home of the Fort Smith Hawks. Questions: Mitchell Porter, 867-872-0992.",
-      "link": null,
-      "poster": "posters/christmas-classic-2026-12-26.jpg"
-    },
-    {
       "id": "kids-book-club-2026-12-15",
       "title": "Kids' Book Club",
       "start": "2026-12-15T15:30",
@@ -37,34 +24,8 @@
       "category": "family",
       "organizer": "Mary Kaeser Library",
       "description": "Book club for readers in grades 4–6, with free books. This month's read: Frindle by Andrew Clements. Questions: 872-0362 or library@fortsmith.ca.",
-      "link": null,
+      "link": "https://www.fortsmith.ca/library",
       "poster": "posters/kids-book-club-2026-12-15.jpg"
-    },
-    {
-      "id": "sled-dog-race-2027-03-13",
-      "title": "2027 Sled Dog Race",
-      "start": "2027-03-13",
-      "end": "2027-03-14",
-      "venue": "Highway 5, by the Environment & Climate Change (ECC) office",
-      "price": null,
-      "category": "sports",
-      "organizer": "Thebacha Dog Mushers",
-      "description": "Two races: a 10-dog race over 18 miles and a 6-dog race over 8 miles, with prizes paid to 10th place in each (top prizes $2,250 and $1,000). Musher meeting at 10:00 AM on March 13 at the race site. Registration: Sholto Douglas 867-686-1921 or Junior Pischinger 867-621-2639. Race marshal: David Poitras 867-872-2486.",
-      "link": "https://www.facebook.com/p/The-Frolics-A-Winter-Carnival-100089071556026/",
-      "poster": "posters/sled-dog-race-2027-03-13.jpg"
-    },
-    {
-      "id": "wood-buffalo-frolics-2027-03-11",
-      "title": "Wood Buffalo Frolics 2027: Fire & Frost",
-      "start": "2027-03-11",
-      "end": "2027-03-14",
-      "venue": "Various locations around Fort Smith",
-      "price": null,
-      "category": "community",
-      "organizer": null,
-      "description": "Fort Smith's annual winter carnival, themed \"Fire & Frost: A Northern Celebration.\" Expect hockey tournaments, traditional Northern Games, the return of the Royal Court competition, a youth talent show, a family fashion show, live entertainment and community gatherings, outdoor winter activities for the whole family, and food and vendors.",
-      "link": null,
-      "poster": "posters/wood-buffalo-frolics-2027-03-11.jpg"
     },
     {
       "title": "'Twas the Night Before a Fort Smith Christmas (Elders' Show)",
@@ -104,6 +65,45 @@
       "description": "Part 2 of the Wildlife Conservation Economy Project community engagement workshop: review the final report and brainstorm next steps together. Everyone is welcome, whether or not you came to Part 1. It's a good fit for storytellers, history buffs, knowledge keepers, creatives, bakers, artisans, outdoor enthusiasts, and anyone with a unique space, gear or skills to share with visitors. Light refreshments provided. More info: Shandi Hunter, shandi@thebachaleaders.ca.",
       "link": null,
       "poster": "posters/lets-chat-tourism-2026-12-17.jpg"
+    },
+    {
+      "id": "christmas-classic-2026-12-26",
+      "title": "Christmas Classic Hockey Tournament",
+      "start": "2026-12-26",
+      "end": "2026-12-28",
+      "venue": "Fort Smith Centennial Arena",
+      "price": null,
+      "category": "sports",
+      "organizer": "Fort Smith Rec League",
+      "description": "Fort Smith's annual holiday hockey tournament, running since 1993, at the home of the Fort Smith Hawks. Questions: Mitchell Porter, 867-872-0992.",
+      "link": null,
+      "poster": "posters/christmas-classic-2026-12-26.jpg"
+    },
+    {
+      "id": "wood-buffalo-frolics-2027-03-11",
+      "title": "Wood Buffalo Frolics 2027: Fire & Frost",
+      "start": "2027-03-11",
+      "end": "2027-03-14",
+      "venue": "Various locations around Fort Smith",
+      "price": null,
+      "category": "community",
+      "organizer": null,
+      "description": "Fort Smith's annual winter carnival, themed \"Fire & Frost: A Northern Celebration.\" Expect hockey tournaments, traditional Northern Games, the return of the Royal Court competition, a youth talent show, a family fashion show, live entertainment and community gatherings, outdoor winter activities for the whole family, and food and vendors.",
+      "link": null,
+      "poster": "posters/wood-buffalo-frolics-2027-03-11.jpg"
+    },
+    {
+      "id": "sled-dog-race-2027-03-13",
+      "title": "2027 Sled Dog Race",
+      "start": "2027-03-13",
+      "end": "2027-03-14",
+      "venue": "Highway 5, by the Environment & Climate Change (ECC) office",
+      "price": null,
+      "category": "sports",
+      "organizer": "Thebacha Dog Mushers",
+      "description": "Two races: a 10-dog race over 18 miles and a 6-dog race over 8 miles, with prizes paid to 10th place in each (top prizes $2,250 and $1,000). Musher meeting at 10:00 AM on March 13 at the race site. Registration: Sholto Douglas 867-686-1921 or Junior Pischinger 867-621-2639. Race marshal: David Poitras 867-872-2486.",
+      "link": "https://www.facebook.com/p/The-Frolics-A-Winter-Carnival-100089071556026/",
+      "poster": "posters/sled-dog-race-2027-03-13.jpg"
     }
   ]
 }
