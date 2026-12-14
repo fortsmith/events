@@ -1,0 +1,26 @@
+{
+  "site": {
+    "name": "South Slave Events",
+    "tagline": "Everything happening in the South Slave, in one place.",
+    "submitEmail": "",
+    "defaultCommunity": "fort-smith"
+  },
+  "communities": [
+    { "id": "fort-smith", "name": "Fort Smith" },
+    { "id": "hay-river", "name": "Hay River" },
+    { "id": "hay-river-reserve", "name": "Hay River Reserve" },
+    { "id": "enterprise", "name": "Enterprise" },
+    { "id": "fort-resolution", "name": "Fort Resolution" },
+    { "id": "lutselke", "name": "Łutselk’e" }
+  ],
+  "categories": {
+    "music": "Music",
+    "community": "Community",
+    "family": "Family",
+    "sports": "Sports & rec",
+    "arts": "Arts & culture",
+    "food": "Food & markets",
+    "learning": "Workshops"
+  },
+  "events": []
+}
