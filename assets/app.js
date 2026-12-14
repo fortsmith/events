@@ -1,9 +1,7 @@
 (function () {
   'use strict';
 
-  const STORE_KEY = 'sse-community';
-  const ALL = 'all';
-  const state = { data: null, community: null, query: '' };
+  const state = { data: null, query: '' };
 
   const $ = (id) => document.getElementById(id);
   const el = (tag, cls, text) => {
@@ -39,28 +37,17 @@
     return label;
   }
 
-  function communityName(id) {
-    if (id === ALL) return 'the South Slave';
-    const c = state.data.communities.find((x) => x.id === id);
-    return c ? c.name : id;
-  }
-
   function categoryName(id) {
     return (state.data.categories && state.data.categories[id]) || '';
   }
 
   function whereLabel(ev) {
-    const parts = [];
-    if (ev.venue) parts.push(ev.venue);
-    if (state.community === ALL || ev.community !== state.community) parts.push(communityName(ev.community));
-    if (ev.price) parts.push(ev.price);
-    return parts.join(' · ');
+    return [ev.venue, ev.price].filter(Boolean).join(' · ');
   }
 
   function matches(ev) {
-    if (state.community !== ALL && ev.community !== state.community) return false;
     if (!state.query) return true;
-    const hay = [ev.title, ev.venue, ev.organizer, ev.description, communityName(ev.community), categoryName(ev.category)]
+    const hay = [ev.title, ev.venue, ev.organizer, ev.description, categoryName(ev.category)]
       .filter(Boolean).join(' ').toLowerCase();
     return state.query.split(/\s+/).every((w) => hay.includes(w));
   }
@@ -126,41 +113,16 @@
 
   function render() {
     const { week, later } = split();
-    const place = communityName(state.community);
     const q = state.query ? ' matching “' + state.query + '”' : '';
 
-    $('this-week-sub').textContent = state.community === ALL ? 'Across the South Slave' : 'In ' + place;
-    $('showing').textContent = 'Showing events in ' + place;
 
     const wl = $('week-list'); wl.replaceChildren();
     if (week.length) week.forEach((ev) => wl.append(card(ev)));
-    else wl.append(emptyMsg('Nothing listed in ' + place + ' this week' + q + '.'));
+    else wl.append(emptyMsg('Nothing listed this week' + q + '.'));
 
     const ul = $('upcoming-list'); ul.replaceChildren();
     if (later.length) later.slice(0, 40).forEach((ev) => ul.append(row(ev)));
     else ul.append(emptyMsg('Nothing further out yet' + q + '.'));
-
-    document.querySelectorAll('.pill').forEach((p) => p.setAttribute('aria-pressed', String(p.dataset.id === state.community)));
-  }
-
-  function setCommunity(id) {
-    state.community = id;
-    try { localStorage.setItem(STORE_KEY, id); } catch (e) { /* storage unavailable */ }
-    const url = new URL(location.href);
-    url.searchParams.set('c', id);
-    history.replaceState(null, '', url);
-    render();
-  }
-
-  function buildPills() {
-    const wrap = $('community-pills');
-    const list = [...state.data.communities, { id: ALL, name: 'All South Slave' }];
-    list.forEach((c) => {
-      const b = el('button', 'pill', c.name);
-      b.type = 'button'; b.dataset.id = c.id;
-      b.addEventListener('click', () => setCommunity(c.id));
-      wrap.append(b);
-    });
   }
 
   function openEvent(ev) {
@@ -170,23 +132,12 @@
     else { img.hidden = true; }
     $('dlg-when').textContent = whenLabel(ev);
     $('dlg-title').textContent = ev.title;
-    $('dlg-where').textContent = [ev.venue, communityName(ev.community), ev.price].filter(Boolean).join(' · ');
+    $('dlg-where').textContent = [ev.venue, ev.price].filter(Boolean).join(' · ');
     $('dlg-desc').textContent = ev.description || '';
     $('dlg-org').textContent = ev.organizer ? 'Organized by ' + ev.organizer : '';
     const link = $('dlg-link');
     if (ev.link && /^https?:\/\//.test(ev.link)) { link.href = ev.link; link.hidden = false; } else { link.hidden = true; }
     d.showModal();
-  }
-
-  function initialCommunity() {
-    const ids = new Set([ALL, ...state.data.communities.map((c) => c.id)]);
-    const fromUrl = new URLSearchParams(location.search).get('c');
-    if (fromUrl && ids.has(fromUrl)) return fromUrl;
-    try {
-      const saved = localStorage.getItem(STORE_KEY);
-      if (saved && ids.has(saved)) return saved;
-    } catch (e) { /* storage unavailable */ }
-    return state.data.site.defaultCommunity || state.data.communities[0].id;
   }
 
   function applySite() {
@@ -209,8 +160,6 @@
       state.data = data;
       data._events = prepare(data.events || []);
       applySite();
-      buildPills();
-      state.community = initialCommunity();
       render();
     })
     .catch(() => {

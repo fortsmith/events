@@ -1,7 +1,6 @@
-# South Slave Events
+# Fort Smith Events
 
-A simple events calendar for Fort Smith, Hay River and the South Slave region of the NWT.
-Fort Smith shows by default; visitors can switch community, and their choice is remembered.
+A simple events calendar for Fort Smith, NWT.
 
 ## How it works
 
@@ -19,7 +18,6 @@ Add the poster to `posters/` and an entry to `events` in `data/events.json`:
 {
   "id": "karaoke-2026-12-18",
   "title": "Community Karaoke Night",
-  "community": "fort-smith",
   "start": "2026-12-18T19:00",
   "end": null,
   "venue": "Legion Hall",
@@ -33,7 +31,6 @@ Add the poster to `posters/` and an entry to `events` in `data/events.json`:
 ```
 
 - `start` / `end`: `YYYY-MM-DD` for all-day, `YYYY-MM-DDTHH:MM` with a time. `end` is optional.
-- `community`: one of the ids in `communities`.
 - `category`: one of the keys in `categories`.
 
 ## Settings
@@ -41,7 +38,6 @@ Add the poster to `posters/` and an entry to `events` in `data/events.json`:
 In `data/events.json` → `site`:
 
 - `submitEmail` — set it to show the "Got a poster?" section with a mail link. Empty hides it.
-- `defaultCommunity` — the community first-time visitors see.
 
 ## Hosting
 

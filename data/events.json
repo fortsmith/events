@@ -1,36 +1,9 @@
 {
   "site": {
-    "name": "South Slave Events",
-    "tagline": "Everything happening in the South Slave, in one place.",
-    "submitEmail": "",
-    "defaultCommunity": "fort-smith"
+    "name": "Fort Smith Events",
+    "tagline": "Everything happening in Fort Smith, in one place.",
+    "submitEmail": ""
   },
-  "communities": [
-    {
-      "id": "fort-smith",
-      "name": "Fort Smith"
-    },
-    {
-      "id": "hay-river",
-      "name": "Hay River"
-    },
-    {
-      "id": "katlodeeche",
-      "name": "K’átł’odeeche"
-    },
-    {
-      "id": "enterprise",
-      "name": "Enterprise"
-    },
-    {
-      "id": "fort-resolution",
-      "name": "Fort Resolution"
-    },
-    {
-      "id": "lutselke",
-      "name": "Łutselk’e"
-    }
-  ],
   "categories": {
     "music": "Music",
     "community": "Community",
@@ -44,7 +17,6 @@
     {
       "id": "christmas-classic-2026-12-26",
       "title": "Christmas Classic Hockey Tournament",
-      "community": "fort-smith",
       "start": "2026-12-26",
       "end": "2026-12-28",
       "venue": "Fort Smith Centennial Arena",
@@ -58,7 +30,6 @@
     {
       "id": "kids-book-club-2026-12-15",
       "title": "Kids' Book Club",
-      "community": "fort-smith",
       "start": "2026-12-15T15:30",
       "end": "2026-12-15T16:30",
       "venue": "Mary Kaeser Library (2nd floor, CRC)",
