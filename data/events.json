@@ -65,6 +65,32 @@
       "description": "Fort Smith's annual winter carnival, themed \"Fire & Frost: A Northern Celebration.\" Expect hockey tournaments, traditional Northern Games, the return of the Royal Court competition, a youth talent show, a family fashion show, live entertainment and community gatherings, outdoor winter activities for the whole family, and food and vendors.",
       "link": null,
       "poster": "posters/wood-buffalo-frolics-2027-03-11.jpg"
+    },
+    {
+      "title": "'Twas the Night Before a Fort Smith Christmas (Elders' Show)",
+      "start": "2026-12-17T13:30",
+      "end": null,
+      "venue": "JBT Gymnasium",
+      "price": null,
+      "category": "family",
+      "organizer": "JBT (Joseph B. Tyrrell Elementary School)",
+      "link": null,
+      "poster": "posters/jbt-christmas-concert-2026-12-17.jpg",
+      "id": "jbt-christmas-elders-2026-12-17",
+      "description": "JBT's Christmas show, \"'Twas the Night Before a Fort Smith Christmas.\" This afternoon performance is the Elders' Show. The evening show is at 6:30 pm."
+    },
+    {
+      "title": "'Twas the Night Before a Fort Smith Christmas",
+      "start": "2026-12-17T18:30",
+      "end": null,
+      "venue": "JBT Gymnasium",
+      "price": null,
+      "category": "family",
+      "organizer": "JBT (Joseph B. Tyrrell Elementary School)",
+      "link": null,
+      "poster": "posters/jbt-christmas-concert-2026-12-17.jpg",
+      "id": "jbt-christmas-evening-2026-12-17",
+      "description": "JBT's Christmas show, \"'Twas the Night Before a Fort Smith Christmas.\" Join us for a magical Christmas celebration! Students please arrive at 6:15 pm. There is also an Elders' Show at 1:30 pm."
     }
   ]
 }
