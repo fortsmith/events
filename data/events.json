@@ -54,6 +54,20 @@
       "description": "Fort Smith's annual holiday hockey tournament, running since 1993, at the home of the Fort Smith Hawks. Questions: Mitchell Porter, 867-872-0992.",
       "link": null,
       "poster": "posters/christmas-classic-2026-12-26.jpg"
+    },
+    {
+      "id": "kids-book-club-2026-12-15",
+      "title": "Kids' Book Club",
+      "community": "fort-smith",
+      "start": "2026-12-15T15:30",
+      "end": "2026-12-15T16:30",
+      "venue": "Mary Kaeser Library (2nd floor, CRC)",
+      "price": "Free",
+      "category": "family",
+      "organizer": "Mary Kaeser Library",
+      "description": "Book club for readers in grades 4–6, with free books. This month's read: Frindle by Andrew Clements. Questions: 872-0362 or library@fortsmith.ca.",
+      "link": null,
+      "poster": "posters/kids-book-club-2026-12-15.jpg"
     }
   ]
 }
