@@ -11,7 +11,8 @@
     "sports": "Sports & rec",
     "arts": "Arts & culture",
     "food": "Food & markets",
-    "learning": "Workshops"
+    "learning": "Workshops",
+    "notice": "Notices"
   },
   "events": [
     {
@@ -104,6 +105,19 @@
       "description": "Two races: a 10-dog race over 18 miles and a 6-dog race over 8 miles, with prizes paid to 10th place in each (top prizes $2,250 and $1,000). Musher meeting at 10:00 AM on March 13 at the race site. Registration: Sholto Douglas 867-686-1921 or Junior Pischinger 867-621-2639. Race marshal: David Poitras 867-872-2486.",
       "link": "https://www.facebook.com/p/The-Frolics-A-Winter-Carnival-100089071556026/",
       "poster": "posters/sled-dog-race-2027-03-13.jpg"
+    },
+    {
+      "id": "ntpc-power-outage-2026-12-20",
+      "title": "Planned Power Outage",
+      "start": "2026-12-20T07:00",
+      "end": "2026-12-20T10:00",
+      "venue": "Parts of town – see map",
+      "price": null,
+      "category": "notice",
+      "organizer": "Northwest Territories Power Corporation (NTPC)",
+      "description": "NTPC has scheduled a power outage for a system upgrade on Sunday, December 20, from 7:00 to 10:00 AM. Only part of town is affected; open the poster to see the outlined areas on the map. Weather and other conditions can change the plan, so check NTPC's Facebook page (NTPC – Northwest Territories Power Corporation) for updates. Questions: 1-855-575-6872.",
+      "link": null,
+      "poster": "posters/ntpc-power-outage-2026-12-20.jpg"
     }
   ]
 }
