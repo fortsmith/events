@@ -91,6 +91,19 @@
       "poster": "posters/jbt-christmas-concert-2026-12-17.jpg",
       "id": "jbt-christmas-evening-2026-12-17",
       "description": "JBT's Christmas show, \"'Twas the Night Before a Fort Smith Christmas.\" Join us for a magical Christmas celebration! Students please arrive at 6:15 pm. There is also an Elders' Show at 1:30 pm."
+    },
+    {
+      "id": "lets-chat-tourism-2026-12-17",
+      "title": "Let's Chat Fort Smith Tourism! (Workshop Part 2)",
+      "start": "2026-12-17T18:30",
+      "end": "2026-12-17T20:30",
+      "venue": "Seniors Room",
+      "price": "Free",
+      "category": "community",
+      "organizer": "Thebacha Leadership Council",
+      "description": "Part 2 of the Wildlife Conservation Economy Project community engagement workshop: review the final report and brainstorm next steps together. Everyone is welcome, whether or not you came to Part 1. It's a good fit for storytellers, history buffs, knowledge keepers, creatives, bakers, artisans, outdoor enthusiasts, and anyone with a unique space, gear or skills to share with visitors. Light refreshments provided. More info: Shandi Hunter, shandi@thebachaleaders.ca.",
+      "link": null,
+      "poster": "posters/lets-chat-tourism-2026-12-17.jpg"
     }
   ]
 }
