@@ -9,10 +9,11 @@
 <link rel="icon" href="favicon-32.png" sizes="32x32" type="image/png">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <meta name="theme-color" content="#16211C">
+<!--SOCIAL-->
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/style.css?v=20261214c">
+<link rel="stylesheet" href="assets/style.css?v=20261214d">
 </head>
 <body>
 <main>
@@ -24,6 +25,8 @@
       <input id="q" type="search" placeholder="Search events, venues, organizers" autocomplete="off">
       <button type="submit">Search</button>
     </form>
+    <div class="pills type-pills" id="type-pills" role="group" aria-label="Filter by event type" hidden></div>
+    <div class="active-filter" id="active-filter" hidden></div>
   </section>
 
   <section class="wrap section" id="this-week" aria-labelledby="this-week-h">
@@ -69,11 +72,14 @@
       <p class="muted" id="dlg-where"></p>
       <p id="dlg-desc"></p>
       <p class="muted" id="dlg-org"></p>
-      <a id="dlg-link" class="cta-btn dark" target="_blank" rel="noopener" hidden>More info</a>
+      <div class="dlg-actions">
+        <a id="dlg-link" class="cta-btn dark" target="_blank" rel="noopener" hidden>More info</a>
+        <button type="button" id="dlg-share" class="cta-btn share-btn"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12v7a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-7"/><path d="M16 6l-4-4-4 4"/><path d="M12 2v14"/></svg><span>Share</span></button>
+      </div>
     </div>
   </div>
 </dialog>
 
-<script src="assets/app.js?v=20261214c"></script>
+<script src="assets/app.js?v=20261214d"></script>
 </body>
 </html>

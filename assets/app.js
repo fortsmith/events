@@ -1,7 +1,7 @@
 (function () {
   'use strict';
 
-  const state = { data: null, query: '' };
+  const state = { data: null, query: '', type: null, venue: null, org: null, openId: null };
 
   const $ = (id) => document.getElementById(id);
   const el = (tag, cls, text) => {
@@ -46,6 +46,9 @@
   }
 
   function matches(ev) {
+    if (state.type && ev.category !== state.type) return false;
+    if (state.venue && ev.venue !== state.venue) return false;
+    if (state.org && ev.organizer !== state.org) return false;
     if (!state.query) return true;
     const hay = [ev.title, ev.venue, ev.organizer, ev.description, categoryName(ev.category)]
       .filter(Boolean).join(' ').toLowerCase();
@@ -203,9 +206,63 @@
 
   function emptyMsg(text) { return el('div', 'empty', text); }
 
+  function isUpcoming(ev) {
+    return startOfDay((ev._end || ev._start).date) >= startOfDay(new Date());
+  }
+
+  // ---------- Filters ----------
+  function renderPills() {
+    const box = $('type-pills'); box.replaceChildren();
+    const used = new Set(state.data._events.filter(isUpcoming).map((e) => e.category).filter(Boolean));
+    const types = Object.keys(state.data.categories || {}).filter((k) => used.has(k));
+    if (state.type && !types.includes(state.type)) types.push(state.type);
+    box.hidden = types.length < 2;
+    const pill = (id, label) => {
+      const b = el('button', 'pill', label); b.type = 'button';
+      b.setAttribute('aria-pressed', String((state.type || null) === id));
+      b.addEventListener('click', () => { state.type = (id && state.type !== id) ? id : null; render(); });
+      return b;
+    };
+    box.append(pill(null, 'All'));
+    types.forEach((k) => box.append(pill(k, categoryName(k))));
+  }
+
+  function renderChip() {
+    const box = $('active-filter'); box.replaceChildren();
+    const make = (label, value, clear) => {
+      const b = el('button', 'chip'); b.type = 'button';
+      b.setAttribute('aria-label', 'Clear filter: ' + label + ' ' + value);
+      b.append(el('span', null, label + ': ' + value));
+      b.insertAdjacentHTML('beforeend', '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>');
+      b.addEventListener('click', () => { clear(); render(); });
+      box.append(b);
+    };
+    if (state.venue) make('Venue', state.venue, () => { state.venue = null; });
+    if (state.org) make('Organizer', state.org, () => { state.org = null; });
+    box.hidden = !box.children.length;
+  }
+
+  function syncUrl() {
+    const url = new URL(location.href);
+    const set = (k, v) => { if (v) url.searchParams.set(k, v); else url.searchParams.delete(k); };
+    set('type', state.type); set('venue', state.venue); set('org', state.org);
+    if (!document.body.dataset.event) set('event', state.openId);
+    history.replaceState(null, '', url);
+  }
+
+  function filterBy(kind, value) {
+    $('event-dialog').close();
+    state.venue = kind === 'venue' ? value : null;
+    state.org = kind === 'org' ? value : null;
+    render();
+    $('this-week').scrollIntoView({ behavior: 'smooth', block: 'start' });
+  }
+
   function render() {
+    renderPills(); renderChip(); syncUrl();
     const { week, later } = split();
-    const q = state.query ? ' matching “' + state.query + '”' : '';
+    const filtered = state.query || state.type || state.venue || state.org;
+    const q = filtered ? ' that matches your filters' : '';
 
 
     const wl = $('week-list'); wl.replaceChildren();
@@ -215,6 +272,32 @@
     const ul = $('upcoming-list'); ul.replaceChildren();
     if (later.length) later.slice(0, 40).forEach((ev) => ul.append(row(ev)));
     else ul.append(emptyMsg('Nothing further out yet' + q + '.'));
+  }
+
+  function linkButton(text, onClick) {
+    const b = el('button', 'textlink', text); b.type = 'button';
+    b.addEventListener('click', onClick);
+    return b;
+  }
+
+  function shareUrl(ev) {
+    return new URL('e/' + encodeURIComponent(ev.id) + '/', document.baseURI).href;
+  }
+
+  async function shareEvent(ev) {
+    const url = shareUrl(ev), btn = $('dlg-share');
+    const label = btn.querySelector('span');
+    if (navigator.share) {
+      try { await navigator.share({ title: ev.title, text: ev.title + ' · ' + whenLabel(ev), url: url }); } catch (e) { /* cancelled */ }
+      return;
+    }
+    try {
+      await navigator.clipboard.writeText(url);
+      label.textContent = 'Link copied';
+    } catch (e) {
+      label.textContent = url;
+    }
+    setTimeout(() => { label.textContent = 'Share'; }, 2500);
   }
 
   function openEvent(ev) {
@@ -228,12 +311,27 @@
     } else { img.hidden = true; }
     $('dlg-when').textContent = whenLabel(ev);
     $('dlg-title').textContent = ev.title;
-    $('dlg-where').textContent = [ev.venue, ev.price].filter(Boolean).join(' · ');
+
+    const where = $('dlg-where'); where.replaceChildren();
+    if (ev.venue) where.append(linkButton(ev.venue, () => filterBy('venue', ev.venue)));
+    if (ev.price) where.append(document.createTextNode((ev.venue ? ' · ' : '') + ev.price));
+    where.hidden = !where.childNodes.length;
+
     $('dlg-desc').textContent = ev.description || '';
-    $('dlg-org').textContent = ev.organizer ? 'Organized by ' + ev.organizer : '';
+
+    const org = $('dlg-org'); org.replaceChildren();
+    if (ev.organizer) org.append('Organized by ', linkButton(ev.organizer, () => filterBy('org', ev.organizer)));
+    org.hidden = !ev.organizer;
+
     const link = $('dlg-link');
     if (ev.link && /^https?:\/\//.test(ev.link)) { link.href = ev.link; link.hidden = false; } else { link.hidden = true; }
-    d.showModal();
+
+    const share = $('dlg-share');
+    share.onclick = () => shareEvent(ev);
+    share.querySelector('span').textContent = 'Share';
+
+    state.openId = ev.id; syncUrl();
+    if (!d.open) d.showModal();
   }
 
   function applySite() {
@@ -248,6 +346,15 @@
   $('search-form').addEventListener('submit', (e) => { e.preventDefault(); });
   $('q').addEventListener('input', (e) => { state.query = e.target.value.trim().toLowerCase(); render(); });
   $('dlg-close').addEventListener('click', () => $('event-dialog').close());
+  $('event-dialog').addEventListener('close', () => {
+    state.openId = null;
+    if (document.body.dataset.event) {
+      // Leaving a shared event page: go back to the main page address without reloading.
+      delete document.body.dataset.event;
+      history.replaceState(null, '', new URL('./', document.baseURI).href + location.search);
+    }
+    syncUrl();
+  });
   $('event-dialog').addEventListener('click', (e) => { if (e.target === e.currentTarget) e.currentTarget.close(); });
 
   fetch('data/events.json', { cache: 'no-cache' })
@@ -256,7 +363,12 @@
       state.data = data;
       data._events = prepare(data.events || []);
       applySite();
+      const params = new URLSearchParams(location.search);
+      state.type = params.get('type'); state.venue = params.get('venue'); state.org = params.get('org');
       render();
+      const want = document.body.dataset.event || params.get('event');
+      const ev = want && data._events.find((e) => e.id === want);
+      if (ev) openEvent(ev);
     })
     .catch(() => {
       $('week-list').replaceChildren(emptyMsg('Events could not be loaded. Please refresh the page.'));

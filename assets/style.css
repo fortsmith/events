@@ -32,13 +32,15 @@ a:hover { color: var(--accent-ink); }
 .search button { min-height: 52px; padding: 0 24px; border-radius: 12px; border: 0; background: var(--ink); color: var(--paper); font: inherit; font-weight: 600; font-size: 16px; cursor: pointer; }
 
 /* Cards */
-.cards { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 20px; }
+.cards { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; align-items: stretch; }
+@media (min-width: 700px) { .cards { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px; } }
+@media (min-width: 1040px) { .cards { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
 .card { background: var(--card); border: 1px solid var(--line); border-radius: 16px; overflow: hidden; display: flex; flex-direction: column; text-align: left; padding: 0; font: inherit; color: inherit; cursor: pointer; }
 .card:hover { border-color: #C9C3B8; }
 .card:focus-visible { outline: 3px solid var(--ink); outline-offset: 2px; }
-.card .poster { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; background: #E9E4DA; display: block; }
-.card .poster.blank { display: flex; align-items: center; justify-content: center; color: var(--muted); font-size: 14px; }
-.card .body { padding: 18px 20px 20px; display: flex; flex-direction: column; gap: 6px; }
+.card .poster { width: 100%; height: auto; background: #E9E4DA; display: block; }
+.card .poster.blank { aspect-ratio: 3 / 4; display: flex; align-items: center; justify-content: center; color: var(--muted); font-size: 14px; }
+.card .body { flex: 1; padding: 18px 20px 20px; display: flex; flex-direction: column; gap: 6px; }
 .when { margin: 0; font-size: 13px; font-weight: 600; color: var(--accent-ink); text-transform: uppercase; letter-spacing: 0.08em; }
 .card h3 { font-size: 21px; }
 .tag { align-self: flex-start; margin-top: 4px; font-size: 13px; padding: 4px 10px; border-radius: 999px; background: #F3E3EA; color: #7A1039; }
@@ -100,3 +102,34 @@ dialog::backdrop { background: rgba(22, 33, 28, 0.6); }
 .dlg-info.themed .when, .dlg-info.themed .muted { color: var(--ev-fg); }
 .dlg-info.themed .muted { opacity: 0.9; }
 .dlg-info.themed .cta-btn { background: var(--ev-fg); color: var(--ev-bg); }
+
+/* Phone: two-wide cards */
+@media (max-width: 699px) {
+  .card { border-radius: 12px; }
+  .card .body { padding: 10px 11px 12px; gap: 4px; }
+  .card .when { font-size: 11px; letter-spacing: 0.04em; }
+  .card h3 { font-size: 15px; line-height: 1.25; display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }
+  .card .muted { font-size: 12.5px; }
+  .card .tag { font-size: 11.5px; padding: 3px 8px; margin-top: 2px; }
+}
+
+/* Filters */
+.pills { display: flex; flex-wrap: wrap; gap: 10px; }
+.type-pills { margin-top: 14px; }
+@media (max-width: 699px) {
+  .type-pills { flex-wrap: nowrap; overflow-x: auto; margin-left: -20px; margin-right: -20px; padding: 2px 20px 6px; scrollbar-width: none; }
+  .type-pills::-webkit-scrollbar { display: none; }
+}
+.pill { flex: none; min-height: 44px; padding: 0 18px; border-radius: 999px; border: 1px solid var(--pill-line); background: var(--card); color: var(--ink); font: inherit; font-size: 15px; cursor: pointer; white-space: nowrap; }
+.pill[aria-pressed="true"] { background: var(--ink); color: var(--paper); border-color: var(--ink); font-weight: 600; }
+.active-filter { margin-top: 12px; display: flex; flex-wrap: wrap; gap: 8px; }
+.chip { display: inline-flex; align-items: center; gap: 8px; min-height: 40px; padding: 0 12px 0 16px; border-radius: 999px; border: 0; background: var(--accent); color: var(--ink); font: inherit; font-size: 14px; font-weight: 600; cursor: pointer; max-width: 100%; }
+.chip span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.textlink { background: none; border: 0; padding: 0; font: inherit; color: inherit; text-decoration: underline; text-underline-offset: 2px; cursor: pointer; text-align: left; }
+.textlink:hover { opacity: 0.8; }
+
+/* Dialog actions */
+.dlg-actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 8px; }
+.dlg-info .dlg-actions .cta-btn { margin-top: 0; }
+.share-btn { display: inline-flex; align-items: center; gap: 8px; border: 0; font: inherit; font-weight: 600; cursor: pointer; }
+.dlg-info.themed .share-btn { background: var(--ev-fg); color: var(--ev-bg); }
