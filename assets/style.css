@@ -85,3 +85,18 @@ dialog::backdrop { background: rgba(22, 33, 28, 0.6); }
 .dlg-info { flex: 1 1 300px; padding: 32px 28px; display: flex; flex-direction: column; gap: 10px; }
 .dlg-info p { margin: 0; }
 .dlg-info .cta-btn { align-self: flex-start; margin-top: 8px; }
+
+/* Poster-coloured events */
+.card { transition: background-color .25s, border-color .25s, color .25s; }
+.card.themed { background: var(--ev-bg); border-color: var(--ev-bg); color: var(--ev-fg); }
+.card.themed .when, .card.themed h3, .card.themed .muted { color: var(--ev-fg); }
+.card.themed .muted { opacity: 0.9; }
+.card.themed .tag { background: var(--ev-soft); color: var(--ev-fg); }
+.card.themed:hover { filter: brightness(1.04); }
+.date { border-radius: 10px; padding: 6px 0; transition: background-color .25s, color .25s; }
+.date.themed { background: var(--ev-bg); color: var(--ev-fg); }
+.date.themed .m { color: var(--ev-fg); }
+.dlg-info.themed { background: var(--ev-bg); color: var(--ev-fg); }
+.dlg-info.themed .when, .dlg-info.themed .muted { color: var(--ev-fg); }
+.dlg-info.themed .muted { opacity: 0.9; }
+.dlg-info.themed .cta-btn { background: var(--ev-fg); color: var(--ev-bg); }
