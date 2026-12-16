@@ -38,6 +38,7 @@ Add the poster to `posters/` and an entry to `events` in `data/events.json`:
 In `data/events.json` → `site`:
 
 - `submitEmail` — set it to show the "Got a poster?" section with a mail link. Empty hides it.
+- `textSignupUrl` — address of the text-alert signup Worker (worker/). Empty hides the "Get the week by text" box.
 
 ## Hosting
 

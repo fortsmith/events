@@ -3,7 +3,7 @@
     "name": "Are You Going?",
     "tagline": "Everything happening in Fort Smith, in one place.",
     "submitEmail": "submit@areyougoing.ca",
-    "textSignupUrl": ""
+    "textSignupUrl": "https://areyougoing-signup.areyougoing.workers.dev/subscribe"
   },
   "categories": {
     "music": "Music",
