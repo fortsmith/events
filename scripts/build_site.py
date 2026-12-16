@@ -11,6 +11,7 @@ Usage: python scripts/build_site.py _site
 """
 import datetime
 import html
+import re
 import json
 import shutil
 import sys
@@ -59,12 +60,12 @@ def when_label(ev):
     return label
 
 
-def social_tags(base, url, title, description, image):
+def social_tags(base, url, title, description, image, site_name="Are You Going?"):
     e = lambda v: html.escape(v or "", quote=True)
     tags = [
         f'<link rel="canonical" href="{e(url)}">',
         '<meta property="og:type" content="website">',
-        '<meta property="og:site_name" content="Fort Smith Events">',
+        f'<meta property="og:site_name" content="{e(site_name)}">',
         f'<meta property="og:url" content="{e(url)}">',
         f'<meta property="og:title" content="{e(title)}">',
         f'<meta property="og:description" content="{e(description)}">',
@@ -92,12 +93,12 @@ def main(out_dir: str):
     base = site_url()
     template = (ROOT / "index.html").read_text(encoding="utf-8")
     data = json.loads((ROOT / "data" / "events.json").read_text(encoding="utf-8"))
-    site_name = data.get("site", {}).get("name", "Fort Smith Events")
+    site_name = data.get("site", {}).get("name", "Are You Going?")
     tagline = data.get("site", {}).get("tagline", "Everything happening in Fort Smith, in one place.")
 
     # Home page: site-wide preview.
     home = template.replace(
-        MARKER, social_tags(base, base + "/", site_name, tagline, base + "/icon-512.png"), 1
+        MARKER, social_tags(base, base + "/", site_name + " · Fort Smith events", tagline, base + "/icon-512.png", site_name), 1
     )
     (out / "index.html").write_text(home, encoding="utf-8")
     # Unknown addresses (e.g. a deleted event's link) fall back to the main page.
@@ -115,12 +116,13 @@ def main(out_dir: str):
         image = f"{base}/{ev['poster']}" if ev.get("poster") else base + "/icon-512.png"
 
         page = template.replace("<head>", '<head>\n<base href="/">', 1)
-        page = page.replace(
-            "<title>Fort Smith Events</title>",
-            f"<title>{html.escape(title)} · {html.escape(site_name)}</title>",
-            1,
+        page = re.sub(
+            r"<title>.*?</title>",
+            lambda m: f"<title>{html.escape(title)} · {html.escape(site_name)}</title>",
+            page,
+            count=1,
         )
-        page = page.replace(MARKER, social_tags(base, url, title, description, image), 1)
+        page = page.replace(MARKER, social_tags(base, url, title, description, image, site_name), 1)
         page = page.replace("<body>", f'<body data-event="{html.escape(ev_id, quote=True)}">', 1)
 
         dest = out / "e" / ev_id

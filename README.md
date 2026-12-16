@@ -1,6 +1,6 @@
-# Fort Smith Events
+# Are You Going?
 
-A simple events calendar for Fort Smith, NWT.
+A simple events calendar for Fort Smith, NWT, at https://areyougoing.ca.
 
 ## How it works
 

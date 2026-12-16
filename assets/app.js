@@ -336,7 +336,7 @@
 
   function applySite() {
     const s = state.data.site || {};
-    if (s.name) { document.title = s.name; $('site-name').textContent = s.name; $('footer-name').textContent = s.name; }
+    if (s.name && !document.body.dataset.event) document.title = s.name + ' · Fort Smith events';
     if (s.submitEmail) {
       $('submit-link').href = 'mailto:' + s.submitEmail + '?subject=' + encodeURIComponent('Event poster for ' + (s.name || 'the calendar'));
       $('submit').hidden = false;
