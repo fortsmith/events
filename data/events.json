@@ -2,7 +2,8 @@
   "site": {
     "name": "Are You Going?",
     "tagline": "Everything happening in Fort Smith, in one place.",
-    "submitEmail": "submit@areyougoing.ca"
+    "submitEmail": "submit@areyougoing.ca",
+    "textSignupUrl": ""
   },
   "categories": {
     "music": "Music",
@@ -39,7 +40,8 @@
       "link": null,
       "poster": "posters/jbt-christmas-concert-2026-12-17.jpg",
       "id": "jbt-christmas-elders-2026-12-17",
-      "description": "JBT's Christmas show, \"'Twas the Night Before a Fort Smith Christmas.\" This afternoon performance is the Elders' Show. The evening show is at 6:30 pm."
+      "description": "JBT's Christmas show, \"'Twas the Night Before a Fort Smith Christmas.\" This afternoon performance is the Elders' Show. The evening show is at 6:30 pm.",
+      "short": "JBT Christmas Show"
     },
     {
       "title": "'Twas the Night Before a Fort Smith Christmas",
@@ -52,7 +54,8 @@
       "link": null,
       "poster": "posters/jbt-christmas-concert-2026-12-17.jpg",
       "id": "jbt-christmas-evening-2026-12-17",
-      "description": "JBT's Christmas show, \"'Twas the Night Before a Fort Smith Christmas.\" Join us for a magical Christmas celebration! Students please arrive at 6:15 pm. There is also an Elders' Show at 1:30 pm."
+      "description": "JBT's Christmas show, \"'Twas the Night Before a Fort Smith Christmas.\" Join us for a magical Christmas celebration! Students please arrive at 6:15 pm. There is also an Elders' Show at 1:30 pm.",
+      "short": "JBT Christmas Show"
     },
     {
       "id": "lets-chat-tourism-2026-12-17",
@@ -65,7 +68,8 @@
       "organizer": "Thebacha Leadership Council",
       "description": "Part 2 of the Wildlife Conservation Economy Project community engagement workshop: review the final report and brainstorm next steps together. Everyone is welcome, whether or not you came to Part 1. It's a good fit for storytellers, history buffs, knowledge keepers, creatives, bakers, artisans, outdoor enthusiasts, and anyone with a unique space, gear or skills to share with visitors. Light refreshments provided. More info: Shandi Hunter, shandi@thebachaleaders.ca.",
       "link": null,
-      "poster": "posters/lets-chat-tourism-2026-12-17.jpg"
+      "poster": "posters/lets-chat-tourism-2026-12-17.jpg",
+      "short": "Tourism Workshop"
     },
     {
       "id": "christmas-classic-2026-12-26",
@@ -78,7 +82,8 @@
       "organizer": "Fort Smith Rec League",
       "description": "Fort Smith's annual holiday hockey tournament, running since 1993, at the home of the Fort Smith Hawks. Questions: Mitchell Porter, 867-872-0992.",
       "link": null,
-      "poster": "posters/christmas-classic-2026-12-26.jpg"
+      "poster": "posters/christmas-classic-2026-12-26.jpg",
+      "short": "Christmas Classic Hockey"
     },
     {
       "id": "wood-buffalo-frolics-2027-03-11",
@@ -91,7 +96,8 @@
       "organizer": null,
       "description": "Fort Smith's annual winter carnival, themed \"Fire & Frost: A Northern Celebration.\" Expect hockey tournaments, traditional Northern Games, the return of the Royal Court competition, a youth talent show, a family fashion show, live entertainment and community gatherings, outdoor winter activities for the whole family, and food and vendors.",
       "link": "https://www.facebook.com/p/The-Frolics-A-Winter-Carnival-100089071556026/",
-      "poster": "posters/wood-buffalo-frolics-2027-03-11.jpg"
+      "poster": "posters/wood-buffalo-frolics-2027-03-11.jpg",
+      "short": "Wood Buffalo Frolics"
     },
     {
       "id": "sled-dog-race-2027-03-13",
@@ -104,7 +110,8 @@
       "organizer": "Thebacha Dog Mushers",
       "description": "Two races: a 10-dog race over 18 miles and a 6-dog race over 8 miles, with prizes paid to 10th place in each (top prizes $2,250 and $1,000). Musher meeting at 10:00 AM on March 13 at the race site. Registration: Sholto Douglas 867-686-1921 or Junior Pischinger 867-621-2639. Race marshal: David Poitras 867-872-2486.",
       "link": "https://www.facebook.com/p/The-Frolics-A-Winter-Carnival-100089071556026/",
-      "poster": "posters/sled-dog-race-2027-03-13.jpg"
+      "poster": "posters/sled-dog-race-2027-03-13.jpg",
+      "short": "Sled Dog Race"
     },
     {
       "id": "ntpc-power-outage-2026-12-20",
@@ -130,7 +137,8 @@
       "organizer": "Salt River First Nation",
       "description": "$5,000 bingo. Doors open at 4 pm and bingo starts at 5 pm. Master cards are $30, and Nevadas are $1. The PWK Travel Club runs the canteen. License #26-035.",
       "link": null,
-      "poster": "posters/srfn-bingo-2026-12-19.jpg"
+      "poster": "posters/srfn-bingo-2026-12-19.jpg",
+      "short": "$5,000 Bingo"
     }
   ]
 }

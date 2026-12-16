@@ -334,6 +334,35 @@
     if (!d.open) d.showModal();
   }
 
+  // Must match CONSENT_TEXT in worker/src/index.js (it's the wording saved with each signup).
+  const CONSENT_TEXT = 'Receive updates from Are You Going? Message and data rates may apply. Reply STOP to cancel anytime.';
+
+  function setupTexts(url) {
+    $('text-consent-text').textContent = CONSENT_TEXT;
+    $('texts').hidden = false;
+    const form = $('text-form'), status = $('text-status'), btn = $('text-submit');
+    const say = (msg, isError) => { status.textContent = msg; status.classList.toggle('error', !!isError); };
+    form.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const digits = $('text-phone').value.replace(/\D/g, '');
+      if (!(digits.length === 10 || (digits.length === 11 && digits[0] === '1'))) { say('Enter a 10-digit number, like 867-555-1234.', true); $('text-phone').focus(); return; }
+      if (!$('text-consent').checked) { say('Tick the box to agree to the texts.', true); return; }
+      btn.disabled = true; say('Signing you up…');
+      try {
+        const r = await fetch(url, {
+          method: 'POST', headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ phone: $('text-phone').value, consent: true, community: 'fort-smith', website: $('text-website').value })
+        });
+        const res = await r.json().catch(() => ({}));
+        if (!r.ok || !res.ok) throw new Error(res.error || 'Something went wrong. Please try again.');
+        form.reset();
+        say(res.status === 'already' ? 'You’re already signed up. See you Monday!' : 'You’re in! Watch for a welcome text.');
+      } catch (err) {
+        say(err.message && !/fetch/i.test(err.message) ? err.message : 'Couldn’t reach the signup. Check your connection and try again.', true);
+      } finally { btn.disabled = false; }
+    });
+  }
+
   function applySite() {
     const s = state.data.site || {};
     if (s.name && !document.body.dataset.event) document.title = s.name + ' · Fort Smith events';
@@ -341,6 +370,7 @@
       $('submit-link').href = 'mailto:' + s.submitEmail + '?subject=' + encodeURIComponent('Event poster for ' + (s.name || 'the calendar'));
       $('submit').hidden = false;
     }
+    if (s.textSignupUrl) setupTexts(s.textSignupUrl);
   }
 
   $('search-form').addEventListener('submit', (e) => { e.preventDefault(); });

@@ -1,0 +1,52 @@
+name: Send text alert
+
+on:
+  schedule:
+    # Monday and Friday at 9:30 AM Fort Smith time. GitHub uses UTC;
+    # Fort Smith is UTC-6 all year now, so 15:30 UTC = 9:30 AM.
+    # (GitHub can start scheduled runs a few minutes late.)
+    - cron: "30 15 * * 1,5"
+  workflow_dispatch:
+    inputs:
+      mode:
+        description: "What to send"
+        type: choice
+        options: ["this week", "this weekend", "my own message"]
+        default: "this week"
+      message:
+        description: "Your message (only for 'my own message'). The STOP line is added for you."
+        type: string
+        required: false
+      dry_run:
+        description: "Preview only. Untick to really send."
+        type: boolean
+        default: true
+
+permissions:
+  contents: read
+
+# Never run two sends at once.
+concurrency:
+  group: text-alerts
+  cancel-in-progress: false
+
+jobs:
+  send:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - name: Send
+        run: node scripts/send_texts.mjs
+        env:
+          SCHEDULE: ${{ github.event.schedule }}
+          MODE: ${{ inputs.mode == 'this weekend' && 'weekend' || inputs.mode == 'my own message' && 'custom' || 'week' }}
+          MESSAGE: ${{ inputs.message }}
+          DRY_RUN: ${{ github.event_name == 'workflow_dispatch' && inputs.dry_run || 'false' }}
+          TWILIO_ACCOUNT_SID: ${{ secrets.TWILIO_ACCOUNT_SID }}
+          TWILIO_AUTH_TOKEN: ${{ secrets.TWILIO_AUTH_TOKEN }}
+          TWILIO_FROM_NUMBER: ${{ secrets.TWILIO_FROM_NUMBER }}
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}

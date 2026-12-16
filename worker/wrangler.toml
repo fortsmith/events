@@ -1,0 +1,20 @@
+# Cloudflare Worker that takes text-alert signups from areyougoing.ca
+# and stores them in the D1 database "areyougoing".
+# Deployed by .github/workflows/worker.yml whenever anything in worker/ changes.
+
+name = "areyougoing-signup"
+main = "src/index.js"
+compatibility_date = "2026-06-01"
+workers_dev = true
+
+[vars]
+# Pages allowed to send signups to this Worker.
+ALLOWED_ORIGINS = "https://areyougoing.ca,https://www.areyougoing.ca"
+# Communities people can sign up for. Add more here as towns join.
+COMMUNITIES = "fort-smith"
+
+[[d1_databases]]
+binding = "DB"
+database_name = "areyougoing"
+database_id = "6f6b669c-4b4e-4ed3-b238-95f7d30ba358"
+migrations_dir = "migrations"

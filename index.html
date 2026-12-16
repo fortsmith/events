@@ -13,7 +13,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/style.css?v=20261215a">
+<link rel="stylesheet" href="assets/style.css?v=20261216a">
 </head>
 <body>
 <main>
@@ -40,6 +40,26 @@
   <section class="wrap section" id="coming-up" aria-labelledby="coming-up-h">
     <h2 id="coming-up-h">Coming up</h2>
     <div class="list" id="upcoming-list"></div>
+  </section>
+
+  <section class="wrap section" id="texts" hidden>
+    <div class="cta texts-cta">
+      <div>
+        <h2>Get the week by text</h2>
+        <p>One text Monday morning for the week ahead, and one Friday morning for the weekend. That’s it.</p>
+      </div>
+      <form class="text-form" id="text-form" novalidate>
+        <label for="text-phone" class="sr-only">Mobile number</label>
+        <div class="text-row">
+          <input id="text-phone" name="phone" type="tel" inputmode="tel" autocomplete="tel-national" placeholder="867-555-1234" required>
+          <button type="submit" class="cta-btn" id="text-submit">Sign me up</button>
+        </div>
+        <label class="consent"><input type="checkbox" id="text-consent" required> <span id="text-consent-text"></span></label>
+        <div class="hp" aria-hidden="true"><label>Website <input id="text-website" tabindex="-1" autocomplete="off"></label></div>
+        <p class="text-status" id="text-status" role="status" aria-live="polite"></p>
+        <p class="text-privacy">Your number is only used for these texts. It’s never shared, sold or shown on the site.</p>
+      </form>
+    </div>
   </section>
 
   <section class="wrap section" id="submit" hidden>
@@ -80,6 +100,6 @@
   </div>
 </dialog>
 
-<script src="assets/app.js?v=20261215a"></script>
+<script src="assets/app.js?v=20261216a"></script>
 </body>
 </html>

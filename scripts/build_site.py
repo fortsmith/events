@@ -18,7 +18,7 @@ import sys
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
-SKIP = {".git", ".github", "scripts", "README.md", "_site"}
+SKIP = {".git", ".github", "scripts", "worker", "README.md", "_site"}
 MARKER = "<!--SOCIAL-->"
 
 

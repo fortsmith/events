@@ -114,6 +114,7 @@ code { background: #ECE8E0; padding: 1px 5px; border-radius: 5px; font-size: 14p
       </div>
 
       <label>Title <input name="title" required></label>
+      <label>Text name <span class="hint">Optional. A shorter name for the weekly text, e.g. “JBT Christmas Show”. Leave blank to use the title.</span><input name="short" maxlength="40"></label>
 
       <div class="grid">
         <label>Start date <input name="startDate" type="date" required></label>
@@ -312,7 +313,7 @@ code { background: #ECE8E0; padding: 1px 5px; border-radius: 5px; font-size: 14p
     $('edit-heading').textContent = ev ? 'Edit event' : 'New event';
     $('delete-btn').hidden = !ev;
     if (ev) {
-      f.title.value = ev.title || '';
+      f.title.value = ev.title || ''; f.short.value = ev.short || '';
       const [sd, st] = (ev.start || '').split('T'); f.startDate.value = sd || ''; f.startTime.value = st || '';
       const [ed, et] = (ev.end || '').split('T'); f.endDate.value = ed || ''; f.endTime.value = et || '';
       f.venue.value = ev.venue || ''; f.price.value = ev.price || ''; f.category.value = ev.category || '';
@@ -377,7 +378,7 @@ code { background: #ECE8E0; padding: 1px 5px; border-radius: 5px; font-size: 14p
         ev = { id: id }; data.events.push(ev);
       }
       Object.assign(ev, {
-        title: f.title.value.trim(), start: start, end: end,
+        title: f.title.value.trim(), short: clean(f.short.value), start: start, end: end,
         venue: clean(f.venue.value), price: clean(f.price.value), category: clean(f.category.value),
         organizer: clean(f.organizer.value), description: clean(f.description.value), link: clean(f.link.value),
         poster: ev.poster || null

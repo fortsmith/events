@@ -1,0 +1,40 @@
+name: Deploy signup Worker
+
+# Runs when the Worker code changes, or by hand from the Actions tab.
+on:
+  push:
+    branches: [main]
+    paths: ["worker/**", ".github/workflows/worker.yml"]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - name: Set up the database tables and publish the Worker
+        working-directory: worker
+        run: |
+          npx --yes wrangler@4 d1 migrations apply areyougoing --remote
+          npx --yes wrangler@4 deploy
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+      - name: Give the Worker the Twilio keys (for welcome texts)
+        working-directory: worker
+        run: |
+          node -e 'const e=process.env; require("fs").writeFileSync("/tmp/s.json", JSON.stringify({TWILIO_ACCOUNT_SID:e.TWILIO_ACCOUNT_SID, TWILIO_AUTH_TOKEN:e.TWILIO_AUTH_TOKEN, TWILIO_FROM_NUMBER:e.TWILIO_FROM_NUMBER}))'
+          npx --yes wrangler@4 secret bulk /tmp/s.json
+          rm /tmp/s.json
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          TWILIO_ACCOUNT_SID: ${{ secrets.TWILIO_ACCOUNT_SID }}
+          TWILIO_AUTH_TOKEN: ${{ secrets.TWILIO_AUTH_TOKEN }}
+          TWILIO_FROM_NUMBER: ${{ secrets.TWILIO_FROM_NUMBER }}
