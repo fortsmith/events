@@ -204,6 +204,19 @@
       "description": "Free holiday swims sponsored by UNW Fort Smith Region, and all are welcome. Other free swims: Tue Dec 22 and 29 from 3:30 to 7:30 pm, and Wed Dec 23 and 30 from 3:30 to 7:00 pm.",
       "link": null,
       "poster": "posters/unw-free-swims-2026-12.jpg"
+    },
+    {
+      "id": "priest-postmaster-2026-12-19",
+      "title": "The Priest & the Postmaster: A Christmas Concert",
+      "start": "2026-12-19T18:00",
+      "end": null,
+      "venue": "St. John's Anglican Church",
+      "price": null,
+      "category": "music",
+      "organizer": "St. John's Anglican Church",
+      "description": "A Christmas concert, and everyone is welcome. All proceeds go to a local charity.",
+      "link": null,
+      "poster": "posters/priest-postmaster-2026-12-19.jpg"
     }
   ]
 }
