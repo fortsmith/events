@@ -139,6 +139,19 @@
       "link": null,
       "poster": "posters/srfn-bingo-2026-12-19.jpg",
       "short": "$5,000 Bingo"
+    },
+    {
+      "id": "mabels-craft-night-2026-12-17",
+      "title": "Craft Night at Mabel's House",
+      "start": "2026-12-17T18:30",
+      "end": null,
+      "venue": "Mabel's House, 183 McDougal Road",
+      "price": null,
+      "category": "arts",
+      "organizer": "Northwest Territory Métis Nation – On The Land Healing & Wellness Program",
+      "description": "Bring your beading, crochet or whatever you're working on and enjoy the company of other crafters at Mabel's. More info: 867-621-0046.",
+      "link": null,
+      "poster": "posters/mabels-craft-night-2026-12-17.jpg"
     }
   ]
 }
