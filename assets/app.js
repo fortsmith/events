@@ -210,37 +210,124 @@
     return startOfDay((ev._end || ev._start).date) >= startOfDay(new Date());
   }
 
-  // ---------- Filters ----------
-  function renderPills() {
-    const box = $('type-pills'); box.replaceChildren();
-    const used = new Set(state.data._events.filter(isUpcoming).map((e) => e.category).filter(Boolean));
-    const types = Object.keys(state.data.categories || {}).filter((k) => used.has(k));
-    if (state.type && !types.includes(state.type)) types.push(state.type);
-    box.hidden = types.length < 2;
-    const pill = (id, label) => {
-      const b = el('button', 'pill', label); b.type = 'button';
-      b.setAttribute('aria-pressed', String((state.type || null) === id));
-      b.addEventListener('click', () => { state.type = (id && state.type !== id) ? id : null; render(); });
-      return b;
-    };
-    box.append(pill(null, 'All'));
-    types.forEach((k) => box.append(pill(k, categoryName(k))));
+  // ---------- Filters (one button that morphs into a menu) ----------
+  const FILTER_KINDS = [
+    { key: 'type', title: 'Event type', of: (e) => e.category, label: (v) => categoryName(v) || v },
+    { key: 'venue', title: 'Venue', of: (e) => e.venue, label: (v) => v },
+    { key: 'org', title: 'Organizer', of: (e) => e.organizer, label: (v) => v }
+  ];
+
+  function filterOptions(kind) {
+    const counts = new Map();
+    state.data._events.filter(isUpcoming).forEach((e) => {
+      const v = kind.of(e); if (v) counts.set(v, (counts.get(v) || 0) + 1);
+    });
+    let keys = [...counts.keys()];
+    if (kind.key === 'type') {
+      const order = Object.keys(state.data.categories || {});
+      keys.sort((a, b) => order.indexOf(a) - order.indexOf(b));
+    } else {
+      keys.sort((a, b) => kind.label(a).localeCompare(kind.label(b)));
+    }
+    const cur = state[kind.key];
+    if (cur && !counts.has(cur)) { keys.unshift(cur); counts.set(cur, 0); }
+    return keys.map((v) => ({ value: v, label: kind.label(v), count: counts.get(v) }));
   }
 
-  function renderChip() {
-    const box = $('active-filter'); box.replaceChildren();
-    const make = (label, value, clear) => {
-      const b = el('button', 'chip'); b.type = 'button';
-      b.setAttribute('aria-label', 'Clear filter: ' + label + ' ' + value);
-      b.append(el('span', null, label + ': ' + value));
-      b.insertAdjacentHTML('beforeend', '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>');
-      b.addEventListener('click', () => { clear(); render(); });
-      box.append(b);
-    };
-    if (state.venue) make('Venue', state.venue, () => { state.venue = null; });
-    if (state.org) make('Organizer', state.org, () => { state.org = null; });
-    box.hidden = !box.children.length;
+  function activeFilters() {
+    return FILTER_KINDS.filter((k) => state[k.key]).map((k) => k.label(state[k.key]));
   }
+
+  function renderFilterButton() {
+    const active = activeFilters();
+    const label = $('filter-label');
+    const wrap = $('filter-wrap');
+    if (!active.length) {
+      label.textContent = 'Filters';
+      wrap.classList.remove('has-filter');
+      $('filter-btn').setAttribute('aria-label', 'Filters');
+    } else {
+      label.textContent = active.length === 1 ? active[0] : active.length + ' filters';
+      wrap.classList.add('has-filter');
+      $('filter-btn').setAttribute('aria-label', 'Filters: ' + active.join(', '));
+    }
+    $('filter-clear').hidden = !active.length;
+  }
+
+  function buildFilterPanel() {
+    const body = $('filter-body'); body.replaceChildren();
+    FILTER_KINDS.forEach((kind) => {
+      const opts = filterOptions(kind);
+      if (!opts.length) return;
+      const sec = el('div', 'fsec');
+      const id = 'fsec-' + kind.key;
+      const h = el('p', 'fsec-h', kind.title); h.id = id;
+      const list = el('div', 'fsec-list'); list.setAttribute('role', 'group'); list.setAttribute('aria-labelledby', id);
+      const opt = (value, text, count) => {
+        const b = el('button', value == null ? 'fopt fopt-any' : 'fopt'); b.type = 'button';
+        const on = (state[kind.key] || null) === value;
+        b.setAttribute('aria-pressed', String(on));
+        b.append(el('span', 'fopt-t', text));
+        if (count != null) b.append(el('span', 'fopt-n', String(count)));
+        b.addEventListener('click', () => {
+          state[kind.key] = value;
+          closeFilters(true);
+          render();
+        });
+        return b;
+      };
+      list.append(opt(null, 'Any'));
+      opts.forEach((o) => list.append(opt(o.value, o.label, o.count)));
+      sec.append(h, list);
+      body.append(sec);
+    });
+  }
+
+  function openFilters() {
+    const wrap = $('filter-wrap');
+    if (wrap.classList.contains('open')) return;
+    buildFilterPanel();
+    // Start the panel at the button's size so it appears to grow out of it.
+    const btn = $('filter-pill').getBoundingClientRect();
+    const panel = $('filter-panel');
+    panel.style.setProperty('--bw', btn.width + 'px');
+    panel.style.setProperty('--bh', btn.height + 'px');
+    wrap.classList.add('open');
+    $('filter-btn').setAttribute('aria-expanded', 'true');
+    panel.hidden = false;
+    requestAnimationFrame(() => requestAnimationFrame(() => {
+      panel.classList.add('grown');
+      const first = panel.querySelector('.fopt[aria-pressed="true"]') || panel.querySelector('.fopt');
+      if (first) first.focus({ preventScroll: true });
+    }));
+  }
+
+  function closeFilters(returnFocus) {
+    const wrap = $('filter-wrap'), panel = $('filter-panel');
+    if (!wrap.classList.contains('open')) return;
+    wrap.classList.remove('open');
+    panel.classList.remove('grown');
+    $('filter-btn').setAttribute('aria-expanded', 'false');
+    const done = () => { if (!wrap.classList.contains('open')) panel.hidden = true; };
+    const reduced = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (reduced) done(); else setTimeout(done, 260);
+    if (returnFocus) $('filter-btn').focus({ preventScroll: true });
+  }
+
+  $('filter-btn').addEventListener('click', () => {
+    if ($('filter-wrap').classList.contains('open')) closeFilters(true); else openFilters();
+  });
+  $('filter-close').addEventListener('click', () => closeFilters(true));
+  $('filter-clear').addEventListener('click', () => {
+    state.type = null; state.venue = null; state.org = null;
+    closeFilters(false); render();
+  });
+  document.addEventListener('click', (e) => {
+    if ($('filter-wrap').classList.contains('open') && !$('filter-wrap').contains(e.target)) closeFilters(false);
+  });
+  $('filter-wrap').addEventListener('keydown', (e) => {
+    if (e.key === 'Escape' && $('filter-wrap').classList.contains('open')) { e.stopPropagation(); closeFilters(true); }
+  });
 
   function syncUrl() {
     const url = new URL(location.href);
@@ -252,14 +339,13 @@
 
   function filterBy(kind, value) {
     $('event-dialog').close();
-    state.venue = kind === 'venue' ? value : null;
-    state.org = kind === 'org' ? value : null;
+    state[kind] = value;
     render();
     $('this-week').scrollIntoView({ behavior: 'smooth', block: 'start' });
   }
 
   function render() {
-    renderPills(); renderChip(); syncUrl();
+    renderFilterButton(); syncUrl();
     const { week, later } = split();
     const filtered = state.query || state.type || state.venue || state.org;
     const q = filtered ? ' that matches your filters' : '';

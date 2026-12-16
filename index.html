@@ -23,10 +23,21 @@
     <form role="search" class="search" id="search-form">
       <label for="q" class="sr-only">Search events</label>
       <input id="q" type="search" placeholder="Search events, venues, organizers" autocomplete="off">
-      <button type="submit">Search</button>
+      <button type="submit" class="search-btn" aria-label="Search"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg><span class="btn-word">Search</span></button>
+      <div class="filter-wrap" id="filter-wrap">
+        <div class="filter-pill" id="filter-pill">
+          <button type="button" class="filter-btn" id="filter-btn" aria-expanded="false" aria-controls="filter-panel" aria-label="Filters"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M4 6h10M18 6h2M4 12h4M12 12h8M4 18h12M20 18h0"/><circle cx="16" cy="6" r="2"/><circle cx="10" cy="12" r="2"/><circle cx="18" cy="18" r="2"/></svg><span class="btn-word filter-label" id="filter-label">Filters</span></button>
+          <button type="button" class="filter-clear" id="filter-clear" aria-label="Clear filters" hidden><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+        </div>
+        <div class="filter-panel" id="filter-panel" role="dialog" aria-label="Filters" hidden>
+          <div class="filter-head">
+            <span>Filters</span>
+            <button type="button" class="filter-close" id="filter-close" aria-label="Close filters"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+          </div>
+          <div class="filter-body" id="filter-body"></div>
+        </div>
+      </div>
     </form>
-    <div class="pills type-pills" id="type-pills" role="group" aria-label="Filter by event type" hidden></div>
-    <div class="active-filter" id="active-filter" hidden></div>
   </section>
 
   <section class="wrap section" id="this-week" aria-labelledby="this-week-h">
