@@ -1,7 +1,7 @@
 (function () {
   'use strict';
 
-  const state = { data: null, query: '', type: null, venue: null, org: null, openId: null };
+  const state = { data: null, query: '', type: null, openId: null };
 
   const $ = (id) => document.getElementById(id);
   const el = (tag, cls, text) => {
@@ -47,8 +47,6 @@
 
   function matches(ev) {
     if (state.type && ev.category !== state.type) return false;
-    if (state.venue && ev.venue !== state.venue) return false;
-    if (state.org && ev.organizer !== state.org) return false;
     if (!state.query) return true;
     const hay = [ev.title, ev.venue, ev.organizer, ev.description, categoryName(ev.category)]
       .filter(Boolean).join(' ').toLowerCase();
@@ -212,9 +210,7 @@
 
   // ---------- Filters (one button that morphs into a menu) ----------
   const FILTER_KINDS = [
-    { key: 'type', title: 'Event type', of: (e) => e.category, label: (v) => categoryName(v) || v },
-    { key: 'venue', title: 'Venue', of: (e) => e.venue, label: (v) => v },
-    { key: 'org', title: 'Organizer', of: (e) => e.organizer, label: (v) => v }
+    { key: 'type', title: 'Event type', of: (e) => e.category, label: (v) => categoryName(v) || v }
   ];
 
   function filterOptions(kind) {
@@ -319,7 +315,7 @@
   });
   $('filter-close').addEventListener('click', () => closeFilters(true));
   $('filter-clear').addEventListener('click', () => {
-    state.type = null; state.venue = null; state.org = null;
+    state.type = null;
     closeFilters(false); render();
   });
   document.addEventListener('click', (e) => {
@@ -332,22 +328,16 @@
   function syncUrl() {
     const url = new URL(location.href);
     const set = (k, v) => { if (v) url.searchParams.set(k, v); else url.searchParams.delete(k); };
-    set('type', state.type); set('venue', state.venue); set('org', state.org);
+    set('type', state.type); url.searchParams.delete('venue'); url.searchParams.delete('org');
     if (!document.body.dataset.event) set('event', state.openId);
     history.replaceState(null, '', url);
   }
 
-  function filterBy(kind, value) {
-    $('event-dialog').close();
-    state[kind] = value;
-    render();
-    $('this-week').scrollIntoView({ behavior: 'smooth', block: 'start' });
-  }
 
   function render() {
     renderFilterButton(); syncUrl();
     const { week, later } = split();
-    const filtered = state.query || state.type || state.venue || state.org;
+    const filtered = state.query || state.type;
     const q = filtered ? ' that matches your filters' : '';
 
 
@@ -360,11 +350,6 @@
     else ul.append(emptyMsg('Nothing further out yet' + q + '.'));
   }
 
-  function linkButton(text, onClick) {
-    const b = el('button', 'textlink', text); b.type = 'button';
-    b.addEventListener('click', onClick);
-    return b;
-  }
 
   function shareUrl(ev) {
     return new URL('e/' + encodeURIComponent(ev.id) + '/', document.baseURI).href;
@@ -399,14 +384,14 @@
     $('dlg-title').textContent = ev.title;
 
     const where = $('dlg-where'); where.replaceChildren();
-    if (ev.venue) where.append(linkButton(ev.venue, () => filterBy('venue', ev.venue)));
+    if (ev.venue) where.append(document.createTextNode(ev.venue));
     if (ev.price) where.append(document.createTextNode((ev.venue ? ' · ' : '') + ev.price));
     where.hidden = !where.childNodes.length;
 
     $('dlg-desc').textContent = ev.description || '';
 
     const org = $('dlg-org'); org.replaceChildren();
-    if (ev.organizer) org.append('Organized by ', linkButton(ev.organizer, () => filterBy('org', ev.organizer)));
+    if (ev.organizer) org.append('Organized by ' + ev.organizer);
     org.hidden = !ev.organizer;
 
     const link = $('dlg-link');
@@ -480,7 +465,7 @@
       data._events = prepare(data.events || []);
       applySite();
       const params = new URLSearchParams(location.search);
-      state.type = params.get('type'); state.venue = params.get('venue'); state.org = params.get('org');
+      state.type = params.get('type');
       render();
       const want = document.body.dataset.event || params.get('event');
       const ev = want && data._events.find((e) => e.id === want);
