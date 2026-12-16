@@ -152,6 +152,58 @@
       "description": "Bring your beading, crochet or whatever you're working on and enjoy the company of other crafters at Mabel's. More info: 867-621-0046.",
       "link": null,
       "poster": "posters/mabels-craft-night-2026-12-17.jpg"
+    },
+    {
+      "id": "unw-free-swim-2026-12-22",
+      "title": "Free Swim (sponsored by UNW)",
+      "start": "2026-12-22T15:30",
+      "end": "2026-12-22T19:30",
+      "venue": "William Schaefer Memorial Pool",
+      "price": "Free",
+      "category": "sports",
+      "organizer": "Union of Northern Workers – Fort Smith Region",
+      "description": "Free holiday swims sponsored by UNW Fort Smith Region, and all are welcome. Other free swims: Tue Dec 22 and 29 from 3:30 to 7:30 pm, and Wed Dec 23 and 30 from 3:30 to 7:00 pm.",
+      "link": null,
+      "poster": "posters/unw-free-swims-2026-12.jpg"
+    },
+    {
+      "id": "unw-free-swim-2026-12-23",
+      "title": "Free Swim (sponsored by UNW)",
+      "start": "2026-12-23T15:30",
+      "end": "2026-12-23T19:00",
+      "venue": "William Schaefer Memorial Pool",
+      "price": "Free",
+      "category": "sports",
+      "organizer": "Union of Northern Workers – Fort Smith Region",
+      "description": "Free holiday swims sponsored by UNW Fort Smith Region, and all are welcome. Other free swims: Tue Dec 22 and 29 from 3:30 to 7:30 pm, and Wed Dec 23 and 30 from 3:30 to 7:00 pm.",
+      "link": null,
+      "poster": "posters/unw-free-swims-2026-12.jpg"
+    },
+    {
+      "id": "unw-free-swim-2026-12-29",
+      "title": "Free Swim (sponsored by UNW)",
+      "start": "2026-12-29T15:30",
+      "end": "2026-12-29T19:30",
+      "venue": "William Schaefer Memorial Pool",
+      "price": "Free",
+      "category": "sports",
+      "organizer": "Union of Northern Workers – Fort Smith Region",
+      "description": "Free holiday swims sponsored by UNW Fort Smith Region, and all are welcome. Other free swims: Tue Dec 22 and 29 from 3:30 to 7:30 pm, and Wed Dec 23 and 30 from 3:30 to 7:00 pm.",
+      "link": null,
+      "poster": "posters/unw-free-swims-2026-12.jpg"
+    },
+    {
+      "id": "unw-free-swim-2026-12-30",
+      "title": "Free Swim (sponsored by UNW)",
+      "start": "2026-12-30T15:30",
+      "end": "2026-12-30T19:00",
+      "venue": "William Schaefer Memorial Pool",
+      "price": "Free",
+      "category": "sports",
+      "organizer": "Union of Northern Workers – Fort Smith Region",
+      "description": "Free holiday swims sponsored by UNW Fort Smith Region, and all are welcome. Other free swims: Tue Dec 22 and 29 from 3:30 to 7:30 pm, and Wed Dec 23 and 30 from 3:30 to 7:00 pm.",
+      "link": null,
+      "poster": "posters/unw-free-swims-2026-12.jpg"
     }
   ]
 }
