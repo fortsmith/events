@@ -217,6 +217,19 @@
       "description": "A Christmas concert, and everyone is welcome. All proceeds go to a local charity.",
       "link": null,
       "poster": "posters/priest-postmaster-2026-12-19.jpg"
+    },
+    {
+      "id": "small-business-marketing-2027-01-21",
+      "title": "Small Business Marketing Course",
+      "start": "2027-01-21T10:00",
+      "end": "2027-01-21T14:00",
+      "venue": "TBDS Office",
+      "price": null,
+      "category": "learning",
+      "organizer": "Thebacha Business Development Services and Indigenous Youth Entrepreneurs (IYE), delivered by North Creative",
+      "description": "A practical, hands-on in-person course to grow your business, build your social media presence and increase sales. You'll build a marketing plan, learn how to reach the right customers, grow on social media and increase your sales.",
+      "link": null,
+      "poster": "posters/small-business-marketing-2027-01-21.jpg"
     }
   ]
 }
