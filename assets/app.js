@@ -343,7 +343,7 @@
 
     const wl = $('week-list'); wl.replaceChildren();
     if (week.length) week.forEach((ev) => wl.append(card(ev)));
-    else wl.append(emptyMsg('Nothing listed this week' + q + '.'));
+    else wl.append(emptyMsg('Nothing listed in the next 7 days' + q + '.'));
 
     const ul = $('upcoming-list'); ul.replaceChildren();
     if (later.length) later.slice(0, 40).forEach((ev) => ul.append(row(ev)));
